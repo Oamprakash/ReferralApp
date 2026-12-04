@@ -13,6 +13,7 @@
 #   5. otp_functions.test.ts   Edge Function handlers against the real SQL (pass/fail; needs Node 22.18+)
 #   6. push.test.ts            send-push logic: FCM auth, sending, dead-token cleanup (pass/fail)
 #   7. account.test.ts         delete-account against the real schema: every cascade checked (pass/fail)
+#   8. mcp.test.ts             warmintro-mcp protocol and tools with a fake job store (pass/fail)
 #
 # Usage: PGURL=postgres://postgres@localhost:5432 ./run_tests.sh
 set -euo pipefail
@@ -84,3 +85,6 @@ node --test push.test.ts
 echo; echo "=== 7. Account deletion tests"
 fresh_db referral_test_account
 TEST_DB_URL="$PGURL/referral_test_account" node --test account.test.ts
+
+echo; echo "=== 8. MCP server tests"
+node --test mcp.test.ts
